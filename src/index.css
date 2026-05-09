@@ -1,82 +1,71 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #0a0f1c;
-  --color-bg-soft: #0e162a;
-  --color-bg-elev: #131e3a;
-  --color-surface: rgba(255, 255, 255, 0.03);
-  --color-border: rgba(255, 255, 255, 0.08);
-  --color-border-strong: rgba(255, 255, 255, 0.14);
+  --color-bg: #0a0d1a;
+  --color-bg-2: #0e1224;
+  --color-bg-3: #131938;
+  --color-bg-4: #1b2348;
 
-  --color-ink: #f5f5f7;
-  --color-ink-muted: #a8a8b3;
-  --color-ink-dim: #6e6e7a;
+  --color-rule: rgba(180, 200, 255, 0.06);
+  --color-rule-strong: rgba(180, 200, 255, 0.14);
+  --color-rule-stronger: rgba(180, 200, 255, 0.22);
 
-  --color-brand: #3b82f6;
-  --color-brand-bright: #60a5fa;
-  --color-brand-soft: rgba(59, 130, 246, 0.16);
-  --color-brand-glow: rgba(59, 130, 246, 0.45);
+  --color-ink: #eef1fb;
+  --color-ink-muted: #99a3c2;
+  --color-ink-dim: #5a6489;
 
-  --color-accent: #8b5cf6;
-  --color-accent-soft: rgba(139, 92, 246, 0.16);
-  --color-accent-glow: rgba(139, 92, 246, 0.4);
+  --color-blue: #3b82f6;
+  --color-blue-2: #60a5fa;
+  --color-violet: #8b5cf6;
+  --color-violet-2: #a78bfa;
+  --color-emerald: #10b981;
+  --color-emerald-2: #34d399;
+  --color-amber: #f59e0b;
+  --color-rose: #f43f5e;
+  --color-rose-2: #fb7185;
 
-  --font-display: "Inter", "Manrope", ui-sans-serif, system-ui, -apple-system,
-    "Segoe UI", Roboto, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: "Inter", "Söhne", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Sora", "Inter", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
-html {
-  background: var(--color-bg);
-  color: var(--color-ink);
-  font-family: var(--font-display);
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-  scroll-behavior: smooth;
-}
+html { background: var(--color-bg); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+body { margin: 0; }
 
-body {
-  margin: 0;
-  background: var(--color-bg);
-  color: var(--color-ink);
-}
-
-::selection {
-  background: var(--color-brand);
-  color: #fff;
-}
+::selection { background: var(--color-blue); color: white; }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-  }
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
 }
 
-/* subtle ambient grain */
-.grain {
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
-  background-size: 200px 200px;
-}
-
-@keyframes pulse-soft {
-  0%, 100% { opacity: 0.75; }
-  50% { opacity: 1; }
-}
-
-@keyframes float-slow {
+@keyframes drift-deal {
   0%, 100% { transform: translate(0, 0); }
-  50% { transform: translate(20px, -16px); }
+  50% { transform: translate(0, -4px); }
+}
+.drift-deal { animation: drift-deal 5s ease-in-out infinite; }
+
+@keyframes shoot {
+  0% { transform: translateX(-110%); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateX(0); opacity: 0; }
+}
+.shoot { animation: shoot 4s ease-in-out infinite; }
+
+@keyframes pulse-blue { 0%, 100% { opacity: 0.6; transform: scale(1); } 50% { opacity: 1; transform: scale(1.05); } }
+.pulse-blue { animation: pulse-blue 2.4s ease-in-out infinite; }
+
+@keyframes wave {
+  0%, 100% { d: path("M 0 30 Q 25 20, 50 30 T 100 30 V 60 H 0 Z"); }
+  50% { d: path("M 0 30 Q 25 40, 50 30 T 100 30 V 60 H 0 Z"); }
 }
 
-@keyframes drift {
-  0%, 100% { transform: translateX(0) scale(1); }
-  50% { transform: translateX(40px) scale(1.05); }
+.fine-grid {
+  background-image:
+    linear-gradient(to right, rgba(180,200,255,0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(180,200,255,0.025) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
 
-.animate-pulse-soft { animation: pulse-soft 2.6s ease-in-out infinite; }
-.animate-float-slow { animation: float-slow 9s ease-in-out infinite; }
-.animate-drift { animation: drift 18s ease-in-out infinite; }
+@keyframes bar-up { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.bar-up { transform-origin: bottom; animation: bar-up 800ms ease-out both; }
